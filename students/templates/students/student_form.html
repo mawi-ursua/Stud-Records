@@ -1,0 +1,33 @@
+{% extends 'students/base.html' %}
+{% block content %}
+<div class="form-wrap">
+  <div class="auth-card">
+    <div class="eyebrow">Student Records</div>
+    <h1>Add student</h1>
+    <p class="lead">Fill in the details to enroll a new student.</p>
+
+    <form method="post">
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+        <div class="alert error">{{ form.non_field_errors }}</div>
+      {% endif %}
+
+      <div class="form-grid">
+        {% for field in form %}
+        <div class="form-row">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {{ field.errors }}
+        </div>
+        {% endfor %}
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn">Save student</button>
+        <a href="{% url 'student_list' %}" class="btn ghost">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

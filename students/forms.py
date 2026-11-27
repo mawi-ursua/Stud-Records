@@ -1,6 +1,7 @@
 from django import forms
 from django.contrib.auth.models import User
 from django.contrib.auth.password_validation import validate_password
+from .models import Student
 
 
 class AdminSignUpForm(forms.ModelForm):
@@ -33,3 +34,18 @@ class AdminSignUpForm(forms.ModelForm):
         if commit:
             user.save()
         return user
+
+
+class StudentForm(forms.ModelForm):
+    class Meta:
+        model = Student
+        fields = ('student_id', 'name', 'gender', 'email', 'phone',
+                  'guardian', 'course', 'status')
+        widgets = {
+            'student_id': forms.TextInput(attrs={'placeholder': 'e.g. 2026-00130'}),
+            'name': forms.TextInput(attrs={'placeholder': 'Full name'}),
+            'email': forms.EmailInput(attrs={'placeholder': 'student@example.com'}),
+            'phone': forms.TextInput(attrs={'placeholder': '+63 917 555 0100'}),
+            'guardian': forms.TextInput(attrs={'placeholder': 'Guardian full name'}),
+            'course': forms.TextInput(attrs={'placeholder': 'e.g. BS Information Technology'}),
+        }

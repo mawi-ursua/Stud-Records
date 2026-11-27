@@ -1,6 +1,10 @@
 {% extends 'students/base.html' %}
 {% block content %}
 
+{% for message in messages %}
+  <div class="alert {{ message.tags }}">{{ message }}</div>
+{% endfor %}
+
 <div class="page-head">
   <div>
     <div class="eyebrow">Student Records</div>
@@ -24,6 +28,7 @@
       </form>
 
       <div class="sort-row"><b>All programs</b></div>
+      <a href="{% url 'add_student' %}" class="btn-add">+ Add student</a>
     </div>
 
     <div class="student-list">
@@ -88,8 +93,9 @@
       </div>
     </div>
 
+
     {% else %}
-    <div class="empty">No student selected. Add students at <b>admin</b>.</div>
+    <div class="empty">No student selected. Click <b>+ Add student</b> to create one.</div>
     {% endif %}
   </main>
 

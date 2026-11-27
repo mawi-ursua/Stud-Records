@@ -155,12 +155,32 @@
     .switch { text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 22px; }
     .switch a { color: var(--accent); font-weight: 700; text-decoration: none; margin-left: 3px; }
 
+    /* ---------- Add student ---------- */
+    .btn-add {
+      display: block; text-align: center; margin-top: 16px;
+      background: #7a4fb8; color: #fff; text-decoration: none;
+      font-size: 13px; font-weight: 600; padding: 11px 14px; border-radius: 8px;
+    }
+    .btn-add:hover { opacity: .92; }
+    .form-row select {
+      width: 100%; padding: 13px 14px; border: 1px solid var(--line);
+      border-radius: 8px; background: #faf8fe; font-size: 13px; outline: none;
+      font-family: inherit; color: var(--text);
+    }
+    .form-row select:focus { border-color: var(--accent); background: #fff; }
+    .form-wrap { max-width: 640px; margin: 30px auto; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+    .form-actions { display: flex; gap: 12px; margin-top: 6px; }
+    .form-actions .btn { margin-top: 0; }
+    .form-actions .btn.ghost { text-align: center; }
+
     @media (max-width: 860px) {
       .layout { grid-template-columns: 1fr; }
       .grid, .enroll-bar { grid-template-columns: 1fr; }
       .profile-top { flex-direction: column; gap: 16px; }
       .actions { width: 100%; flex-direction: row; }
       .actions > * { flex: 1; }
+      .form-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>

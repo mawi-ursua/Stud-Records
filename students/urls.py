@@ -4,6 +4,7 @@ from . import views
 
 urlpatterns = [
     path('', views.student_list, name='student_list'),
+    path('student/add/', views.add_student, name='add_student'),
     path('student/<int:pk>/', views.student_list, name='student_detail'),
 
     path('login/', auth_views.LoginView.as_view(

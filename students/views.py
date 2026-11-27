@@ -2,7 +2,7 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db.models import Q
 from django.shortcuts import render, redirect, get_object_or_404
-from .forms import AdminSignUpForm
+from .forms import AdminSignUpForm, StudentForm
 from .models import Student
 
 
@@ -26,6 +26,20 @@ def student_list(request, pk=None):
         'total': Student.objects.count(),
     }
     return render(request, 'students/student_list.html', context)
+
+
+@login_required
+def add_student(request):
+    if request.method == 'POST':
+        form = StudentForm(request.POST)
+        if form.is_valid():
+            student = form.save()
+            messages.success(request, f"{student.name} was added successfully.")
+            return redirect('student_detail', pk=student.pk)
+    else:
+        form = StudentForm()
+
+    return render(request, 'students/student_form.html', {'form': form})
 
 
 def register(request):
