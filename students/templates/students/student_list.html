@@ -1,0 +1,96 @@
+{% extends 'students/base.html' %}
+{% block content %}
+
+<div class="page-head">
+  <div>
+    <div class="eyebrow">Student Records</div>
+    <h1>Student profiles</h1>
+    <p>Browse students and view their enrollment information in one place.</p>
+  </div>
+  <div class="tag">PROFILE VIEW</div>
+</div>
+
+<div class="layout">
+
+  <!-- ================= LEFT: STUDENT LIST ================= -->
+  <aside class="panel">
+    <div class="list-head">
+      <h2>Students</h2>
+      <div class="hint">Select a student to view their profile.</div>
+
+      <form method="get">
+        <input class="search" type="text" name="q" value="{{ q }}"
+               placeholder="Search student name or ID">
+      </form>
+
+    </div>
+
+    <div class="student-list">
+      {% for s in students %}
+      <a class="student-item {% if selected and s.pk == selected.pk %}active{% endif %}"
+         href="{% url 'student_detail' s.pk %}{% if q %}?q={{ q }}{% endif %}">
+        <div>
+          <div class="s-name">{{ s.name }}</div>
+          <div class="s-id">{{ s.student_id }}</div>
+          <div class="s-course">{{ s.course }}</div>
+        </div>
+        <span class="chev">&#10095;</span>
+      </a>
+      {% empty %}
+      <div class="no-result">No students found.</div>
+      {% endfor %}
+    </div>
+
+    <div class="list-foot">
+      <div>Showing {{ students|length }} of {{ total }} students</div>
+    </div>
+  </aside>
+
+  <!-- ================= RIGHT: PROFILE ================= -->
+  <main class="panel profile">
+    {% if selected %}
+    <div class="profile-top">
+      <div>
+        <div class="eyebrow">Student Profile</div>
+        <h2>{{ selected.name }}</h2>
+        <div class="sid">Student ID &nbsp; {{ selected.student_id }}</div>
+      </div>
+      <div class="actions">
+        <div class="pill {{ selected.status|lower }}">{{ selected.status }}</div>
+        <a class="btn-outline" href="{% url 'admin:students_student_change' selected.pk %}">Edit profile</a>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Personal information</h3>
+      <div class="grid">
+        <div class="field"><div class="k">Full name</div><div class="v">{{ selected.name }}</div></div>
+        <div class="field"><div class="k">Student ID</div><div class="v">{{ selected.student_id }}</div></div>
+        <div class="field"><div class="k">Gender</div><div class="v">{{ selected.gender }}</div></div>
+        <div class="field"><div class="k">Email address</div><div class="v">{{ selected.email }}</div></div>
+        <div class="field"><div class="k">Mobile number</div><div class="v">{{ selected.phone }}</div></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Background information</h3>
+      <div class="grid">
+        <div class="field"><div class="k">Guardian</div><div class="v">{{ selected.guardian }}</div></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Enrollment information</h3>
+      <div class="grid">
+        <div class="field"><div class="k">Course</div><div class="v">{{ selected.course }}</div></div>
+        <div class="field"><div class="k">Status</div><div class="v">{{ selected.status }}</div></div>
+      </div>
+    </div>
+
+    {% else %}
+    <div class="empty">No student selected. Add students at <b>/admin</b>.</div>
+    {% endif %}
+  </main>
+
+</div>
+{% endblock %}
