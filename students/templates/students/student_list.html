@@ -12,7 +12,7 @@
 
 <div class="layout">
 
-  <!-- ================= LEFT: STUDENT LIST ================= -->
+  <!-- LEFT: STUDENT LIST -->
   <aside class="panel">
     <div class="list-head">
       <h2>Students</h2>
@@ -23,6 +23,7 @@
                placeholder="Search student name or ID">
       </form>
 
+      <div class="sort-row"><b>All programs</b></div>
     </div>
 
     <div class="student-list">
@@ -46,7 +47,7 @@
     </div>
   </aside>
 
-  <!-- ================= RIGHT: PROFILE ================= -->
+  <!-- RIGHT: PROFILE -->
   <main class="panel profile">
     {% if selected %}
     <div class="profile-top">
@@ -88,7 +89,7 @@
     </div>
 
     {% else %}
-    <div class="empty">No student selected. Add students at <b>/admin</b>.</div>
+    <div class="empty">No student selected. Add students at <b>admin</b>.</div>
     {% endif %}
   </main>
 

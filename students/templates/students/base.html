@@ -6,7 +6,7 @@
   <title>Student Profiles | Online Enrollment</title>
   <style>
     :root {
-      --bg: #f3f1f8;
+      --bg: #f4f1fb;
       --card: #ffffff;
       --accent: #6a3fb8;
       --accent-soft: #ece6fa;
@@ -40,10 +40,7 @@
     }
 
     /* ---------- Left panel ---------- */
-    .panel {
-      background: var(--card); border: 1px solid var(--line);
-      border-radius: 14px;
-    }
+    .panel { background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
     .list-head { padding: 22px 20px 16px; }
     .list-head h2 { margin: 0; font-size: 20px; display: inline-block; }
     .count {
@@ -57,10 +54,7 @@
       border-radius: 8px; background: #faf9fe; font-size: 13px; outline: none;
     }
     .search:focus { border-color: var(--accent); }
-    .sort-row {
-      display: flex; justify-content: space-between;
-      font-size: 12px; color: var(--muted); margin-top: 14px;
-    }
+    .sort-row { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 14px; }
     .sort-row b { color: var(--text); font-weight: 500; }
 
     .student-list { border-top: 1px solid var(--line); padding: 10px; }
@@ -71,21 +65,14 @@
       border: 1px solid transparent; border-left: 3px solid transparent;
     }
     .student-item:hover { background: #f8f6fd; }
-    .student-item.active {
-      background: var(--accent-soft); border-color: #d9cdf3;
-      border-left-color: var(--accent);
-    }
+    .student-item.active { background: var(--accent-soft); border-color: #d9cdf3; border-left-color: var(--accent); }
     .student-item.active .s-name { color: var(--accent); }
     .s-name { font-size: 14px; font-weight: 600; }
     .s-id { font-size: 11px; color: var(--muted); margin-top: 3px; }
     .s-course { font-size: 11px; color: var(--muted); margin-top: 2px; }
     .chev { color: var(--muted); font-size: 12px; }
     .no-result { padding: 20px; font-size: 13px; color: var(--muted); text-align: center; }
-
-    .list-foot {
-      border-top: 1px solid var(--line); padding: 14px 20px;
-      font-size: 11px; color: var(--muted);
-    }
+    .list-foot { border-top: 1px solid var(--line); padding: 14px 20px; font-size: 11px; color: var(--muted); }
     .list-foot div + div { margin-top: 8px; }
 
     /* ---------- Right panel ---------- */
@@ -125,8 +112,48 @@
     .enroll-bar .course { font-size: 13px; font-weight: 600; }
     .enroll-bar .mid { font-size: 13px; }
     .enroll-bar .right { font-size: 12px; color: var(--muted); }
-
     .empty { padding: 60px 20px; text-align: center; color: var(--muted); }
+
+    /* ---------- Top bar ---------- */
+    .topbar { display: flex; justify-content: flex-end; align-items: center; gap: 12px; margin-bottom: 14px; font-size: 13px; color: var(--muted); }
+    .topbar form { margin: 0; }
+    .btn {
+      display: inline-block; font-size: 13px; font-weight: 600; cursor: pointer;
+      padding: 9px 18px; border-radius: 8px; text-decoration: none;
+      background: #7a4fb8; color: #fff; border: 1px solid #7a4fb8;
+    }
+    .btn:hover { opacity: .92; }
+    .btn.ghost { background: #fff; color: var(--accent); border-color: var(--line); }
+    .btn.ghost:hover { background: var(--accent-soft); }
+
+    /* ---------- Auth cards ---------- */
+    .auth-wrap { max-width: 400px; margin: 60px auto; }
+    .auth-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 30px 28px 26px; }
+    .auth-card h1 { font-size: 26px; margin: 0 0 8px; }
+    .auth-card .lead { color: var(--muted); font-size: 12.5px; margin: 0 0 24px; }
+    .form-row { margin-bottom: 18px; }
+    .form-row label { display: block; font-size: 12px; color: var(--text); margin-bottom: 7px; }
+    .form-row input {
+      width: 100%; padding: 13px 14px; border: 1px solid var(--line);
+      border-radius: 8px; background: #faf8fe; font-size: 13px; outline: none;
+      font-family: inherit; color: var(--text);
+    }
+    .form-row input::placeholder { color: #a9a6bd; }
+    .form-row input:focus { border-color: var(--accent); background: #fff; }
+    .pw-wrap { position: relative; }
+    .pw-wrap input { padding-right: 58px; }
+    .pw-toggle {
+      position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+      background: none; border: none; cursor: pointer; padding: 0;
+      font-size: 11px; font-weight: 600; color: var(--accent);
+    }
+    .errorlist { list-style: none; margin: 6px 0 0; padding: 0; color: #b3261e; font-size: 12px; }
+    .alert { padding: 10px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 16px; }
+    .alert.success { background: #e3f6e8; color: #1b6b35; }
+    .alert.error { background: #fde4e4; color: #b3261e; }
+    .auth-card .btn { width: 100%; padding: 13px; font-size: 13px; border-radius: 8px; margin-top: 6px; }
+    .switch { text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 22px; }
+    .switch a { color: var(--accent); font-weight: 700; text-decoration: none; margin-left: 3px; }
 
     @media (max-width: 860px) {
       .layout { grid-template-columns: 1fr; }
@@ -139,7 +166,35 @@
 </head>
 <body>
   <div class="page">
+
+    {% block topbar %}
+    <div class="topbar">
+      {% if user.is_authenticated %}
+        <span>Signed in as <b>{{ user.username }}</b></span>
+        <form method="post" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button type="submit" class="btn ghost">Log out</button>
+        </form>
+      {% else %}
+        <a href="{% url 'login' %}" class="btn ghost">Admin login</a>
+        <a href="{% url 'register' %}" class="btn">Create admin account</a>
+      {% endif %}
+    </div>
+    {% endblock %}
+
     {% block content %}{% endblock %}
+
   </div>
+
+  <script>
+    document.querySelectorAll('.pw-toggle').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var input = btn.parentElement.querySelector('input');
+        var show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        btn.textContent = show ? 'Hide' : 'Show';
+      });
+    });
+  </script>
 </body>
 </html>

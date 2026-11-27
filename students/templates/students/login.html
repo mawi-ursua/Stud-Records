@@ -1,0 +1,42 @@
+{% extends 'students/base.html' %}
+{% block topbar %}{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-card">
+    <h1>Admin login</h1>
+    <p class="lead">Welcome back. Sign in to your workspace.</p>
+
+    {% for message in messages %}
+      <div class="alert {{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+
+    {% if form.errors %}
+      <div class="alert error">Incorrect username or password.</div>
+    {% endif %}
+
+    <form method="post">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ next }}">
+
+      <div class="form-row">
+        <label for="id_username">Username</label>
+        <input type="text" name="username" id="id_username"
+               placeholder="Enter your username" autofocus required>
+      </div>
+
+      <div class="form-row">
+        <label for="id_password">Password</label>
+        <div class="pw-wrap">
+          <input type="password" name="password" id="id_password"
+                 placeholder="Enter your password" required>
+          <button type="button" class="pw-toggle">Show</button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn">Sign in</button>
+    </form>
+
+    <div class="switch">New to the admin portal? <a href="{% url 'register' %}">Create an account</a></div>
+  </div>
+</div>
+{% endblock %}
